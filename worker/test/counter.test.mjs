@@ -27,6 +27,8 @@ const view = {page: 'tool', event: 'view', plan: 'free', lang: 'de'};
 test('a beacon counts only known pages, events, plans and languages', () => {
   assert.equal(hitKey(JSON.stringify(view), '2026-11-02'), 'd:2026-11-02|tool|view|free|de');
   assert.equal(hitKey(JSON.stringify({page: 'advisors', event: 'view', lang: 'en'}), '2026-11-02'), 'd:2026-11-02|advisors|view|-|en', 'no plan on the pages around the tool');
+  assert.equal(hitKey(JSON.stringify({page: 'tracker', event: 'import', lang: 'de'}), '2026-11-30'), 'd:2026-11-30|tracker|import|-|de', 'the expense tracker counts a bank export read');
+  assert.equal(hitKey(JSON.stringify({...view, event: 'tracker'}), '2026-11-30'), 'd:2026-11-30|tool|tracker|free|de', 'the risk check counts figures taken from the tracker');
   for (const bad of [{...view, page: 'admin'}, {...view, event: 'click'}, {...view, plan: 'gold'}, {...view, lang: 'xx'}, {...view, page: undefined}])
     assert.equal(hitKey(JSON.stringify(bad), '2026-11-02'), null, JSON.stringify(bad));
   assert.equal(hitKey('not json', '2026-11-02'), null);

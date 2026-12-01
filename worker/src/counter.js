@@ -2,10 +2,12 @@
 // no cookies, no IDs, no IP addresses, no figures. The page sends a beacon on a page view and when a feature is
 // used; this adds one to that day's total. GET /stats returns the totals, which contain nothing about anyone.
 
-export const PAGES = ['tool', 'advisors', 'portfolio'];
+export const PAGES = ['tool', 'advisors', 'portfolio', 'tracker'];
 // view: page opened · own: own figures entered · pdf: report downloaded · datev: accounts imported
 // client: client saved (Business) · ask: question to the assistant (Business)
-export const EVENTS = ['view', 'own', 'pdf', 'datev', 'client', 'ask'];
+// import: a bank export read by the expense tracker · link: its link to the risk check turned on
+// tracker: the risk check took the expense tracker's totals
+export const EVENTS = ['view', 'own', 'pdf', 'datev', 'client', 'ask', 'import', 'link', 'tracker'];
 export const PLANS = ['free', 'pro', 'business', '-'];
 export const LANGS = ['en', 'de', 'es', 'fr', 'it', 'pt', 'tr', 'pl', 'uk', 'ru', 'ar', 'hi', 'zh'];
 const MAX_BODY = 512;

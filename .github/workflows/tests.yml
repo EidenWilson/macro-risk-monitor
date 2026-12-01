@@ -61,11 +61,13 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Build the page from the template
         run: python build_page.py
-      - name: Build the pages around it (advisors, portfolio stress test)
+      - name: Build the pages around it (advisors, expense tracker, portfolio stress test)
         run: python site/build_site.py
       - name: Browser checks
         run: python tests/test_page.py
       - name: Browser checks for the pages around it
         run: python tests/test_site.py
+      - name: Browser checks for the expense tracker
+        run: python tests/test_tracker.py
       - name: Alert email (dry run)
         run: python alerts/digest.py --dry-run

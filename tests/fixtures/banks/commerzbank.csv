@@ -1,0 +1,3 @@
+Buchungstag;Wertstellung;Umsatzart;Buchungstext;Betrag;Währung;Auftraggeberkonto;Bankleitzahl Auftraggeberkonto;IBAN Auftraggeberkonto;Kategorie
+28.11.2026;28.11.2026;Lastschrift;REWE Markt GmbH//Muenchen/DE 2026-11-27T18:22:30 KFN 1 VJ 2812 Kartenzahlung;-23,45;EUR;0123456789;70040041;DE89700400410123456789;Lebensmittel
+27.11.2026;27.11.2026;Gutschrift;Nordwind Logistik GmbH Lohn/Gehalt 11/2026;3184,55;EUR;0123456789;70040041;DE89700400410123456789;Gehalt

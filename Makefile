@@ -24,7 +24,7 @@ test: lint       ## everything CI runs: unit tests, server tests, browser checks
 	$(PY) -m pytest
 	cd worker && node --test
 	$(PY) build_page.py && $(PY) tests/test_page.py
-	$(PY) site/build_site.py && $(PY) tests/test_site.py
+	$(PY) site/build_site.py && $(PY) tests/test_site.py && $(PY) tests/test_tracker.py
 
 serve:           ## the built site on http://localhost:8000
 	cd docs && $(PY) -m http.server 8000

@@ -1,0 +1,319 @@
+{
+ "households": 25,
+ "results": {
+  "same": {
+   "first": {
+    "n": 31605,
+    "auto": 28555,
+    "right": 28527,
+    "eur": 5051795.810000002,
+    "eurRight": 4532603.8400000045,
+    "fixes": 3078,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28551,
+      "right": 28526
+     },
+     "model": {
+      "n": 4,
+      "right": 1
+     }
+    },
+    "actions": 485
+   },
+   "steady": {
+    "n": 29057,
+    "auto": 28782,
+    "right": 28754,
+    "eur": 4629274.060000002,
+    "eurRight": 4544011.480000003,
+    "fixes": 303,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26244,
+      "right": 26219
+     },
+     "memory": {
+      "n": 2534,
+      "right": 2534
+     },
+     "model": {
+      "n": 4,
+      "right": 1
+     }
+    },
+    "actions": 291
+   }
+  },
+  "vary": {
+   "first": {
+    "n": 31580,
+    "auto": 28568,
+    "right": 28523,
+    "eur": 5075820.980000003,
+    "eurRight": 4539994.530000003,
+    "fixes": 3057,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28521,
+      "right": 28496
+     },
+     "model": {
+      "n": 47,
+      "right": 27
+     }
+    },
+    "actions": 680
+   },
+   "steady": {
+    "n": 29028,
+    "auto": 28755,
+    "right": 28720,
+    "eur": 4652629.900000003,
+    "eurRight": 4564673.220000001,
+    "fixes": 308,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26220,
+      "right": 26195
+     },
+     "memory": {
+      "n": 2224,
+      "right": 2224
+     },
+     "model": {
+      "n": 311,
+      "right": 301
+     }
+    },
+    "actions": 291
+   }
+  },
+  "noModel": {
+   "first": {
+    "n": 31580,
+    "auto": 28521,
+    "right": 28496,
+    "eur": 5075820.980000003,
+    "eurRight": 4539552.690000001,
+    "fixes": 3084,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28521,
+      "right": 28496
+     }
+    },
+    "actions": 695
+   },
+   "steady": {
+    "n": 29028,
+    "auto": 28557,
+    "right": 28532,
+    "eur": 4652629.900000003,
+    "eurRight": 4558503.050000003,
+    "fixes": 496,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26220,
+      "right": 26195
+     },
+     "memory": {
+      "n": 2337,
+      "right": 2337
+     }
+    },
+    "actions": 475
+   }
+  },
+  "mostly": {
+   "first": {
+    "n": 31580,
+    "auto": 29206,
+    "right": 28794,
+    "eur": 5075820.980000003,
+    "eurRight": 4545093.030000002,
+    "fixes": 2786,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28521,
+      "right": 28496
+     },
+     "model": {
+      "n": 685,
+      "right": 298
+     }
+    },
+    "actions": 617
+   },
+   "steady": {
+    "n": 29028,
+    "auto": 28787,
+    "right": 28720,
+    "eur": 4652629.900000003,
+    "eurRight": 4564663.600000001,
+    "fixes": 308,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26220,
+      "right": 26195
+     },
+     "memory": {
+      "n": 2222,
+      "right": 2222
+     },
+     "model": {
+      "n": 345,
+      "right": 303
+     }
+    },
+    "actions": 291
+   }
+  },
+  "noEvidence": {
+   "first": {
+    "n": 31580,
+    "auto": 31245,
+    "right": 29806,
+    "eur": 5075820.980000003,
+    "eurRight": 4963605.250000002,
+    "fixes": 1774,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28521,
+      "right": 28496
+     },
+     "model": {
+      "n": 2724,
+      "right": 1310
+     }
+    },
+    "actions": 519
+   },
+   "steady": {
+    "n": 29028,
+    "auto": 28935,
+    "right": 28725,
+    "eur": 4652629.900000003,
+    "eurRight": 4577878.790000002,
+    "fixes": 303,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26220,
+      "right": 26195
+     },
+     "model": {
+      "n": 1072,
+      "right": 887
+     },
+     "memory": {
+      "n": 1643,
+      "right": 1643
+     }
+    },
+    "actions": 292
+   }
+  },
+  "p50": {
+   "first": {
+    "n": 31580,
+    "auto": 28570,
+    "right": 28523,
+    "eur": 5075820.980000003,
+    "eurRight": 4539994.530000003,
+    "fixes": 3057,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28521,
+      "right": 28496
+     },
+     "model": {
+      "n": 49,
+      "right": 27
+     }
+    },
+    "actions": 680
+   },
+   "steady": {
+    "n": 29028,
+    "auto": 28766,
+    "right": 28728,
+    "eur": 4652629.900000003,
+    "eurRight": 4564988.760000001,
+    "fixes": 300,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26220,
+      "right": 26195
+     },
+     "memory": {
+      "n": 2221,
+      "right": 2221
+     },
+     "model": {
+      "n": 325,
+      "right": 312
+     }
+    },
+    "actions": 283
+   }
+  },
+  "p90": {
+   "first": {
+    "n": 31580,
+    "auto": 28565,
+    "right": 28523,
+    "eur": 5075820.980000003,
+    "eurRight": 4539994.530000003,
+    "fixes": 3057,
+    "months": 0,
+    "how": {
+     "rule": {
+      "n": 28521,
+      "right": 28496
+     },
+     "model": {
+      "n": 44,
+      "right": 27
+     }
+    },
+    "actions": 680
+   },
+   "steady": {
+    "n": 29028,
+    "auto": 28710,
+    "right": 28679,
+    "eur": 4652629.900000003,
+    "eurRight": 4562581.36,
+    "fixes": 349,
+    "months": 550,
+    "how": {
+     "rule": {
+      "n": 26220,
+      "right": 26195
+     },
+     "memory": {
+      "n": 2241,
+      "right": 2241
+     },
+     "model": {
+      "n": 249,
+      "right": 243
+     }
+    },
+    "actions": 332
+   }
+  }
+ }
+}

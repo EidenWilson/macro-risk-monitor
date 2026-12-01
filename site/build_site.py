@@ -1,5 +1,6 @@
 """Build the pages around the tool into docs/: the page for tax advisors and banks (/advisors/), the portfolio stress
-test (/portfolio/), each in English and German, plus 404.html and sitemap.xml. Run it after build_page.py:
+test (/portfolio/) and the expense tracker (/tracker/), each in English and German, plus 404.html and sitemap.xml.
+Run it after build_page.py:
 
     python build_page.py && python site/build_site.py
 
@@ -21,7 +22,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT, DOCS = HERE.parent, HERE.parent / "docs"
 sys.path.insert(0, str(HERE))
-from text import ADVISORS, COMMON, NOT_FOUND, PORTFOLIO, PORTFOLIO_JS  # noqa: E402
+from text import ADVISORS, COMMON, NOT_FOUND, PORTFOLIO, PORTFOLIO_JS, TRACKER, TRACKER_EXAMPLE, TRACKER_JS  # noqa: E402
 
 SITE = "https://eidenwilson.github.io/macro-risk-monitor/"
 BASE = "/macro-risk-monitor/"
@@ -168,8 +169,8 @@ def jsonld_advisors(lang, T):
     return json.dumps([app, faq], ensure_ascii=False).replace("</", "<\\/")
 
 
-def jsonld_portfolio(lang, T):
-    return json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": T["app_name"], "url": SITE + ("portfolio/de/" if lang == "de" else "portfolio/"),
+def jsonld_app(key, lang, T):
+    return json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": T["app_name"], "url": SITE + key + ("/de/" if lang == "de" else "/"),
                        "applicationCategory": "FinanceApplication", "operatingSystem": "Any (runs in the browser)", "inLanguage": lang,
                        "isPartOf": {"@type": "WebSite", "name": "Macro Risk Monitor", "url": SITE}, "description": T["desc"],
                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, ensure_ascii=False).replace("</", "<\\/")
@@ -185,18 +186,22 @@ def main():
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
     assets = DOCS / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
-    for f in ("site.css", "portfolio.js"):
+    for f in ("site.css", "portfolio.js", "tracker.js"):
         shutil.copyfile(HERE / "static" / f, assets / f)
     for f in ("sofia-sans-semi-condensed-latin.woff2", "sofia-sans-semi-condensed-latin-ext.woff2", "OFL.txt"):
         shutil.copyfile(ROOT / "assets" / "fonts" / f, assets / "fonts" / f)
     (DOCS / "portfolio").mkdir(exist_ok=True)
     for f in ("example-fund.csv", "template.csv"):
         shutil.copyfile(HERE / "data" / f, DOCS / "portfolio" / f)
-    v = {k: hashlib.sha1((HERE / "static" / f).read_bytes()).hexdigest()[:8] for k, f in (("css", "site.css"), ("js", "portfolio.js"))}
+    # the two example bank exports of the tracker (research/tracker/sample.mjs makes them)
+    (DOCS / "tracker").mkdir(exist_ok=True)
+    for kind in ("employee", "freelancer"):
+        shutil.copyfile(HERE / "data" / f"tracker-{kind}.csv", DOCS / "tracker" / f"example-{kind}.csv")
+    v = {k: hashlib.sha1((HERE / "static" / f).read_bytes()).hexdigest()[:8] for k, f in (("css", "site.css"), ("js", "portfolio.js"), ("tr", "tracker.js"))}
     legal = all((DOCS / f).exists() and "[[" not in (DOCS / f).read_text(encoding="utf-8") for f in ("impressum.html", "datenschutz.html"))
     example = (HERE / "data" / "example-fund.csv").read_text(encoding="utf-8")
     written = []
-    for key in ("advisors", "portfolio"):
+    for key in ("advisors", "portfolio", "tracker"):
         for lang in LANGS:
             path = f"{key}/" + ("de/" if lang == "de" else "")
             root = "../" * path.count("/")
@@ -208,11 +213,17 @@ def main():
                 T = ADVISORS[lang]
                 ctx["demo"] = [{"t": f"{int(c['start']) // 60}:{int(c['start']) % 60:02d}", "text": c[lang]} for c in DEMO]
                 ctx.update(t=T, s=figures(snap, lang), shots=shots[lang], title=T["title"], desc=T["desc"], jsonld=jsonld_advisors(lang, T))
-            else:
+            elif key == "portfolio":
                 T = PORTFOLIO[lang]
                 pt = {"lang": lang, "locale": "de-DE" if lang == "de" else "en-GB", "text": PORTFOLIO_JS[lang], "example": example}
-                ctx.update(t=T, title=T["title"], desc=T["desc"], jsonld=jsonld_portfolio(lang, T),
+                ctx.update(t=T, title=T["title"], desc=T["desc"], jsonld=jsonld_app(key, lang, T),
                            pt=json.dumps(pt, ensure_ascii=False).replace("</", "<\\/"))
+            else:
+                T = TRACKER[lang]
+                tr = {"lang": lang, "locale": "de-DE" if lang == "de" else "en-GB", "text": TRACKER_JS[lang], "root": root, "count": COUNT_URL,
+                      "exampleEnd": TRACKER_EXAMPLE["end"], "exampleSet": TRACKER_EXAMPLE["set"], "exampleFix": TRACKER_EXAMPLE["fix"]}
+                ctx.update(t=T, title=T["title"], desc=T["desc"], jsonld=jsonld_app(key, lang, T),
+                           tr=json.dumps(tr, ensure_ascii=False).replace("</", "<\\/"))
             out = DOCS / path / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(env.get_template(f"{key}.html").render(**ctx), encoding="utf-8")
@@ -231,7 +242,7 @@ def main():
         today = dt.date.today().isoformat()
     alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{"" if l == "en" else "?lang=" + l}"/>' for l in TOOL_LANGS)
     urls = [f'<url><loc>{SITE}</loc><lastmod>{today}</lastmod>{alt}</url>']
-    for key in ("advisors", "portfolio"):
+    for key in ("advisors", "portfolio", "tracker"):
         pair = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{key}/{"de/" if l == "de" else ""}"/>' for l in LANGS)
         urls += [f'<url><loc>{SITE}{key}/{"de/" if l == "de" else ""}</loc><lastmod>{today}</lastmod>{pair}</url>' for l in LANGS]
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expense tracker | Macro Risk Monitor</title>
+<meta name="description" content="Load your bank&#39;s CSV export or add cash spending by hand. See where the money went, what runs over its usual month and what may count for tax. Runs in your browser.">
+<link rel="canonical" href="https://eidenwilson.github.io/macro-risk-monitor/tracker/">
+<link rel="alternate" hreflang="en" href="https://eidenwilson.github.io/macro-risk-monitor/tracker/">
+<link rel="alternate" hreflang="de" href="https://eidenwilson.github.io/macro-risk-monitor/tracker/de/">
+<link rel="alternate" hreflang="x-default" href="https://eidenwilson.github.io/macro-risk-monitor/tracker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macro Risk Monitor">
+<meta property="og:title" content="Expense tracker | Macro Risk Monitor">
+<meta property="og:description" content="Load your bank&#39;s CSV export or add cash spending by hand. See where the money went, what runs over its usual month and what may count for tax. Runs in your browser.">
+<meta property="og:url" content="https://eidenwilson.github.io/macro-risk-monitor/tracker/">
+<meta property="og:image" content="https://eidenwilson.github.io/macro-risk-monitor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 32 32&#39;&gt;&lt;circle cx=&#39;16&#39; cy=&#39;16&#39; r=&#39;14&#39; fill=&#39;%23ffffff&#39; stroke=&#39;%231f2a3a&#39; stroke-width=&#39;2.5&#39;/&gt;&lt;path d=&#39;M16 2.5v27M2.5 16h27&#39; stroke=&#39;%231f2a3a&#39; stroke-width=&#39;1.6&#39;/&gt;&lt;circle cx=&#39;22.6&#39; cy=&#39;9.4&#39; r=&#39;4.2&#39; fill=&#39;%23b3261e&#39;/&gt;&lt;/svg&gt;">
+<link rel="preload" href="../assets/fonts/sofia-sans-semi-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=0a7c4e4a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Expense tracker", "url": "https://eidenwilson.github.io/macro-risk-monitor/tracker/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (runs in the browser)", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Macro Risk Monitor", "url": "https://eidenwilson.github.io/macro-risk-monitor/"}, "description": "Load your bank's CSV export or add cash spending by hand. See where the money went, what runs over its usual month and what may count for tax. Runs in your browser.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-bar"><div class="wrap">
+  <a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.6v20.8M1.6 12h20.8" stroke="currentColor" stroke-width="1.15"/><circle cx="16.8" cy="7.2" r="3.1" fill="#b3261e"/></svg><span>Macro Risk Monitor</span></a>
+  <nav class="site-nav" aria-label="Pages">
+    <a href="../">Risk check</a>
+    <a href="../tracker/" aria-current="page">Expense tracker</a>
+    <a href="../portfolio/">Portfolio test</a>
+    <a href="../advisors/">For advisors</a>
+  </nav>
+<nav class="lang" aria-label="Language"><a href="../tracker/" hreflang="en" lang="en" aria-current="true">EN</a><a href="../tracker/de/" hreflang="de" lang="de">DE</a></nav></div></header>
+<main id="main">
+<section class="hero tr-hero">
+  <div class="wrap">
+    <div>
+      <h1>Where did the money go?</h1>
+      <p class="lead">Load your bank&#39;s CSV export, or add cash spending by hand. The tracker sorts every payment, warns you when a category runs over its usual month, and keeps a monthly and yearly report with what may count for tax.</p>
+      <p class="lead small">Everything stays in this browser. Nothing is uploaded, and one click deletes it.</p>
+      <p class="cover small" id="cover" aria-live="polite"></p>
+    </div>
+    <div class="exhibit tr-in">
+      <div class="drop" id="drop">
+        <p>Drop your bank&#39;s CSV export here. Sparkasse, ING, DKB, N26, comdirect, Commerzbank, Deutsche Bank, Postbank, Volksbank and Revolut are recognised, and most other banks too.</p>
+        <div class="actions" style="margin-top:0">
+          <input type="file" id="file" accept=".csv,.txt,.json,text/csv,application/json" class="sr" multiple>
+          <label class="btn primary" for="file">Choose files</label>
+          <span class="examples" id="examples"><button type="button" class="btn" data-ex="employee">Example: employee</button><button type="button" class="btn" data-ex="freelancer">Example: freelancer</button></span>
+        </div>
+        <p class="small">In online banking, open the account&#39;s transactions, pick a period (a year is best) and export as CSV. Loading an overlapping export again only adds the new payments.</p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <form class="mapper" id="mapper" hidden>
+        <p class="small">The columns of this file weren&#39;t recognised. Name them once:</p>
+        <label class="fld wide"><span>Row with the column names</span><select id="mapHead"></select></label>
+        <div class="grid4">
+          <label class="fld"><span>Date</span><select id="mapDate"></select></label>
+          <label class="fld"><span>Amount</span><select id="mapAmount"></select></label>
+          <label class="fld"><span>Payee</span><select id="mapWho"></select></label>
+          <label class="fld"><span>Payment text</span><select id="mapWhat"></select></label>
+        </div>
+        <div class="actions tight"><button class="btn primary" type="submit">Read the file</button><button class="btn" type="button" id="mapCancel">Cancel</button></div>
+      </form>
+      <form class="quick" id="quick" novalidate>
+        <h2>Add a cash payment</h2>
+        <div class="qrow">
+          <label class="fld"><span>Amount (€)</span><input id="qAmount" inputmode="decimal" autocomplete="off" placeholder="12.50"></label>
+          <fieldset class="qdir"><legend class="sr">Money out or in</legend><label><input type="radio" name="qDir" value="-1" checked> Out</label><label><input type="radio" name="qDir" value="1"> In</label></fieldset>
+          <label class="fld grow"><span>What, or where</span><input id="qWhat" autocomplete="off" list="qWho" placeholder="Bakery, market, haircut"></label>
+          <label class="fld"><span>Category</span><select id="qCat"></select></label>
+          <label class="fld"><span>Date</span><input id="qDate" type="date"></label>
+          <button class="btn primary" type="submit">Add</button>
+        </div>
+        <datalist id="qWho"></datalist>
+        <p class="small" id="qHint" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="tr-bar"><div class="wrap">
+    <div class="tabs tr-tabs" id="tabs" role="tablist" aria-label="Views">
+<button type="button" class="tab" role="tab" id="tab-month" aria-controls="p-month" aria-selected="true">Month</button><button type="button" class="tab" role="tab" id="tab-pay" aria-controls="p-pay" aria-selected="false" tabindex="-1">Payments</button><button type="button" class="tab" role="tab" id="tab-year" aria-controls="p-year" aria-selected="false" tabindex="-1">Year</button><button type="button" class="tab" role="tab" id="tab-tax" aria-controls="p-tax" aria-selected="false" tabindex="-1">Tax</button><button type="button" class="tab" role="tab" id="tab-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Your data</button>    </div>
+    <label class="profile"><span>I am</span><select id="profile"><option value="employee">Employed</option><option value="freelancer">Freelancer (Freiberufler)</option><option value="trade">Sole trader (Gewerbe)</option></select></label>
+  </div></div>
+
+  <section class="sec tr-p" id="p-month" role="tabpanel" aria-labelledby="tab-month" tabindex="0">
+    <div class="wrap">
+      <div class="mhead"><button type="button" class="btn step" id="mPrev" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button type="button" class="btn step" id="mNext" aria-label="Next month">›</button><span class="small" id="mNote"></span></div>
+      <div class="figs" id="mFigs"></div>
+      <div class="cols2">
+        <div class="exhibit"><div class="label">The month as a statement (€)</div><table class="ledger" id="mLedger"></table></div>
+        <div class="exhibit"><div class="label">What stands out</div><ul class="advice" id="mAdvice"></ul></div>
+      </div>
+      <div class="exhibit spaced"><div class="label">By category (€)</div><div class="scroll" tabindex="0" role="region" aria-label="By category (€)"><table class="tbl cats" id="mCats"></table></div><p class="small">Usual: the median of up to six complete months before. Type a monthly budget to compare with that instead.</p></div>
+      <div class="exhibit spaced"><div class="label">Regular payments</div><p id="mRegSum"></p><div class="scroll" tabindex="0" role="region" aria-label="Regular payments"><table class="tbl" id="mRegs"></table></div></div>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-pay" role="tabpanel" aria-labelledby="tab-pay" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="mhead"><button type="button" class="btn step" id="pPrev" aria-label="Previous month">‹</button><h2 id="pTitle"></h2><button type="button" class="btn step" id="pNext" aria-label="Next month">›</button></div>
+      <div class="ptools">
+        <div class="tabs" id="pFilter" role="group" aria-label="Show"></div>
+        <label class="search"><span class="sr">Search all payments</span><input id="pSearch" type="search" placeholder="Search all payments" autocomplete="off"></label>
+      </div>
+      <p class="status" id="pStatus" role="status" aria-live="polite"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Payments, scrolls sideways"><table class="tbl pays" id="pTable"></table></div>
+      <p class="small">Change a category and the tracker learns: other payments to a payee no rule knows follow your choice. For a payee a rule knows, such as a supermarket or Amazon, it asks before changing the rest.</p>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-year" role="tabpanel" aria-labelledby="tab-year" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="mhead"><h2 id="yTitle"></h2><div class="tabs" id="yTabs" role="group" aria-label="Year"></div></div>
+      <div class="figs" id="yFigs"></div>
+      <figure class="chart" id="yChart"></figure>
+      <div class="scroll" tabindex="0" role="region" aria-label="Months of the year, scrolls sideways"><table class="tbl ytbl" id="yTable"></table></div>
+      <div class="cols2">
+        <div class="exhibit"><div class="label">Spending by category (€)</div><ul class="rank" id="yCats"></ul></div>
+        <div class="exhibit"><div class="label">What prices do to your budget</div><div id="yPrices"></div></div>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="yPdf">Year report (PDF)</button><button type="button" class="btn" id="yCsv">Months (CSV)</button></div>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-tax" role="tabpanel" aria-labelledby="tab-tax" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="mhead"><h2 id="tTitle"></h2><div class="tabs" id="tYears" role="group" aria-label="Year"></div></div>
+      <p class="prose">General German rules of the year shown (2025 and 2026 are in), applied to the payments sorted here. What counts in your own case is for your tax return, a Lohnsteuerhilfeverein or a Steuerberater.</p>
+      <p class="flag-p" id="tRules" hidden></p>
+      <form class="tin" id="tIn"></form>
+      <div id="tBody"></div>
+      <div class="actions"><button type="button" class="btn" id="tCsv"><span id="tList"></span></button></div>
+      <p class="small tfoot">Not tax advice. Amounts are estimates from bank payments; the tax office counts what you can show with invoices and receipts.</p>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-data" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="cols2">
+        <div class="exhibit"><div class="label">How well the sorting works</div><div id="dSort"></div></div>
+        <div class="exhibit"><div class="label">Link with the risk check</div><div id="dLink"></div></div>
+      </div>
+      <div class="cols2">
+        <div class="exhibit"><div class="label">Reports</div><div class="actions tight"><button type="button" class="btn" id="dPdfM">Month report (PDF)</button><button type="button" class="btn" id="dPdfY">Year report (PDF)</button><button type="button" class="btn" id="dCsv">All payments (CSV)</button></div><p class="status" id="dStatus" role="status" aria-live="polite"></p></div>
+        <div class="exhibit"><div class="label">Backup</div><div class="actions tight"><button type="button" class="btn" id="dBackup">Download a backup</button><input type="file" id="dRestore" accept=".json,application/json" class="sr"><label class="btn" for="dRestore">Restore a backup</label></div><p class="small">A browser can clear its storage. A backup file keeps everything, your categories included: drop it on the import field or use Restore.</p></div>
+      </div>
+      <div class="exhibit spaced"><div class="label">Delete</div><p class="small">Removes every payment, category and setting this page saved in this browser.</p><div class="actions tight"><button type="button" class="btn" id="dDelete">Delete everything</button></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="sec" aria-labelledby="h-method">
+  <div class="wrap">
+    <div class="head"><h2 id="h-method">How it works</h2></div>
+    <div class="prose method"><p>Reading: the CSV export of any German bank. The tracker finds the header row and the columns by their names, reads German and English number and date formats, leaves out pending payments and other currencies, and recognises payments it already has, so overlapping exports can be loaded again.</p><p>Sorting: first what you chose before for the same payee, then rules with about 1,000 names of German shops, banks, insurers and payment texts, then a naive Bayes model trained on your own choices and the rule hits. The model only sorts a payment when one of its words has been seen almost only (90% of the time) with that category and it is at least 70% sure; everything else waits under Not sorted, and the Your data tab shows how many of the tracker's choices you changed. On 50 simulated bank accounts (31,605 payments with known categories), a first import sorted 90% of the payments, 99.8% of them right; after that, 99% of each month's payments were sorted, 99.9% right, which leaves about one choice every two months (<a href='https://github.com/EidenWilson/macro-risk-monitor/blob/main/research/tracker/benchmark.md'>benchmark</a>).</p><p>Overspending: a category's usual month is the median of up to six complete months before. In the running month, the spending so far plus the usual rest of the month is compared with the usual month or your budget, and flagged above 115% and €20. The usual rest comes from how that category usually spreads over a month, so a ticket paid on the 1st is not mistaken for overspending. Also flagged: single payments far above the category's usual size, regular payments that are new or went up, a low share of income kept, and payments not sorted yet.</p><p>Cash: withdrawals count as spending until you add what you paid with the cash; those payments then move into their categories.</p><p>Tax, employed: work costs (Werbungskosten) only lower your tax above the €1,230 employee allowance. Counted here: work equipment, training and union fees, 20% of phone and internet up to €20 a month, commuting at €0.38 a kilometre of the one-way distance from the first kilometre (2025: €0.30 for the first 20), and €6 a day working from home, up to €1,260. Union fees count on top of the allowance from 2026 (§ 9a EStG). Donations and 80% of childcare costs, up to €4,800 a child, are special expenses. For household services and tradespeople paid by bank transfer, 20% of the labour cost comes off the tax, up to €4,000 for services, €1,200 for tradespeople and €510 for a mini-job in the household (§ 35a EStG); the payee's name tells which.</p><p>Tax, freelancers and sole traders: business income and costs by line of the profit statement (EÜR), business meals at 70%, net of 19% VAT when you charge VAT. The year is extrapolated from the months so far, and income tax, the solidarity surcharge and, for sole traders, trade tax with its credit are worked out as in the risk check's after-tax view, with the year's rules (§ 32a EStG with splitting, SolzG, GewStG, § 35 EStG; 2025 and 2026 are in, and a later year uses 2026's until its rules are in). Health and care insurance found among the payments is offered as the start of the personal deductions. Equipment over €952 with VAT is usually depreciated over years, so it is flagged.</p><p>Prices: the last twelve complete months of your spending, weighted with the latest yearly price changes in the site's data: food prices for groceries, electricity and gas for energy, headline inflation for everything else.</p><p>The link with the risk check stays off until you turn it on. Then yearly totals, never single payments, are kept in this browser for the risk check on this site, and the risk check leaves its bad-year figure here. A prototype for discussion, not financial or tax advice.</p></div>
+  </div>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <p>A student project from ISM Munich. A prototype for discussion, not financial advice.</p>
+  <nav aria-label="More">
+    <a href="../">Risk check</a>
+    <a href="../tracker/">Expense tracker</a>
+    <a href="../portfolio/">Portfolio test</a>
+    <a href="../advisors/">For advisors</a>
+    <a href="https://github.com/EidenWilson/macro-risk-monitor">Code and method on GitHub</a>
+  </nav>
+</div></footer>
+<script>/* anonymous visit count, live site only, not with Do Not Track or Global Privacy Control; no cookies, no IDs (worker/src/counter.js) */
+(function () { try {
+  if (location.hostname !== 'eidenwilson.github.io' && !window.MRM_COUNT_ANYWHERE) return;
+  if (!navigator.sendBeacon || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+  navigator.sendBeacon('https://mrm-assistant.eidenwilson.workers.dev/hit', JSON.stringify({page: 'tracker', event: 'view', lang: 'en'}));
+} catch (e) {} })();</script><script>window.TR = {"lang": "en", "locale": "en-GB", "text": {"errStore": "This browser's storage is full or switched off, so changes won't be kept. Download a backup to keep them.", "skipPending": "{0} pending payments were left out.", "skipCurrency": "{0} payments in other currencies were left out.", "errBig": "That file is larger than 10 MB.", "errRead": "The file could not be read.", "errEmpty": "No payments found in this file.", "imported": "{0} new payments read from {1}.", "importedDup": "{0} were already here.", "loading": "Loading the example…", "errExample": "The example could not be loaded.", "exampleName_employee": "the employee example", "exampleName_freelancer": "the freelancer example", "exampleLoaded": "Example loaded: a year of one bank account, {0} payments. The first payment to each of {1} local payees was sorted by hand, the way you would; the tracker sorted the rest. Load your own export to replace it.", "errCols": "No columns with a date and an amount were found in this file.", "errColsMap": "The columns of this file weren't recognised. Name them below.", "mapRow": "Row {0}", "mapNone": "(none)", "mapCol": "Column {0}", "errMapNeed": "Choose at least the date and the amount.", "qWill": "Will be sorted as {0}.", "qWillNot": "No category yet: it will wait under Not sorted.", "errAmount": "Type an amount, for example 12.50.", "qCash": "Cash payment", "manualKind": "added by hand", "added": "Added: {0}, {1}, {2}.", "qAuto": "Sort automatically", "c_salary": "Salary and pension", "c_bizincome": "Business income", "c_otherincome": "Other income and refunds", "c_housing": "Rent and housing", "c_energy": "Electricity and heating", "c_telecom": "Phone and internet", "c_insurance": "Insurance", "c_subscriptions": "Subscriptions and memberships", "c_loans": "Loans and repayments", "c_groceries": "Groceries and drugstore", "c_eatingout": "Eating out and delivery", "c_transport": "Transport and car", "c_shopping": "Shopping", "c_health": "Health", "c_leisure": "Leisure and travel", "c_work": "Work costs (equipment, training, union)", "c_household": "Household help and tradespeople", "c_childcare": "Childcare", "c_donations": "Donations", "c_cash": "Cash (not itemised)", "c_other": "Other (fees, post)", "c_biz_goods": "Goods, materials, subcontractors", "c_biz_equipment": "Software, office and equipment", "c_biz_premises": "Premises and coworking", "c_biz_travel": "Business travel and vehicle", "c_biz_meals": "Business meals", "c_biz_other": "Other business costs (advice, insurance, ads)", "c_savings": "Savings and investments", "c_taxes": "Tax payments and refunds", "c_transfer": "Own transfers (not counted)", "c_unsorted": "Not sorted", "g_income": "Income", "g_fixed": "Fixed costs", "g_living": "Living costs", "g_business": "Business costs", "g_saving": "Savings", "g_tax": "Taxes", "g_neutral": "Not counted", "exampleBadge": "Example data.", "cover": "{0} payments, {1} to {2}.", "mRunning": "Day {0} of {1}", "mPartial": "Not a full month of payments", "fIncome": "Income", "fSpend": "Spending", "fLeft": "Left over", "fRate": "Kept", "usualX": "usually {0}", "noUsual": "usual after three months", "soFar": "so far", "toSavings": "{0} of it to savings", "fLeftSub": "income less spending and taxes", "fRateSub": "share of income left over", "thisMonth": "This month", "usualCol": "Usual", "aNone": "Nothing stands out this month.", "aOverRun": "{0}: {1} so far, usually {2} a month. At this pace about {3} by the end of the month.", "aOver": "{0}: {1} in {2}, usually {3}.", "aBudgetRun": "{0}: {1} so far against a budget of {2}. At this pace about {3} by the end of the month.", "aBudget": "{0}: {1} against a budget of {2}.", "aBig": "Unusual payment on {2}: {0}, {1}. {3} payments are usually about {4}.", "aNew": "New regular payment: {0}, {1} a month since {2} ({3} payments so far).", "aRise": "{0} went up from {1} to {2} {3}: {4} more a year.", "aKept": "You kept {0} of your income in {1}, usually {2}.", "aUnsorted": "{0} payments are not sorted yet.", "aUnsortedGo": "Sort them", "aMostly": "Most of it is one payment on {2}: {0}, {1}.", "catCol": "Category", "budgetCol": "Budget", "barCol": "Spent, against usual or budget", "budgetFor": "Monthly budget for {0}", "flagOver": "over", "regSum": "{0} a month in {1} regular payments, of which subscriptions {2} ({3}).", "regNone": "No regular payments found yet. They show up after two or three months.", "regWho": "Payee", "regEvery": "Every", "regAmount": "Amount", "regMonthly": "Per month", "regSince": "since {0}", "flagNew": "new", "flagRise": "went up", "per_m": "a month", "per_q": "a quarter", "per_y": "a year", "pSearch": "Search: {0}", "f_all": "All", "f_unsorted": "Not sorted", "f_user": "Sorted by you", "h_user": "your choice", "h_memory": "same payee", "h_rule": "rule", "h_model": "learned, {0} sure", "colDate": "Date", "colWho": "Payee and text", "colAmount": "Amount", "colDel": "Delete", "catFor": "Category for {0}, {1} on {2}", "delFor": "Delete {0}", "del": "Delete", "pNone": "No payments here.", "pNoneUnsorted": "Every payment here is sorted.", "setOne": "{0} is now {1}.", "setNone": "{0} is now not sorted.", "setFollowed": "{0} other payments to the same payee followed.", "undo": "Undo", "setAll": "Also sort the other {0} payments to {1} as {2}", "setAllDone": "Done: every payment to this payee follows your choice now.", "undone": "Undone.", "yTitle": "{0}", "yMonths": "{0} months with payments", "yAvg": "{0} a month on average", "colMonth": "Month", "total": "Total", "prRate": "Prices for what you buy rose about {0} in a year, against {1} for the average household ({2} data).", "pr_groceries": "Groceries (food prices)", "pr_energy": "Electricity and heating", "pr_rest": "Everything else (headline inflation)", "prExtra": "If prices keep moving like this, the same spending ({1} a year) costs about {0} more next year.", "prNeed": "Needs three complete months of payments.", "prNoData": "The price data could not be loaded.", "chartOut": "Spending and taxes", "chartLabel": "Income against spending and taxes for each month of {0}", "tTitleEmp": "Tax {0}: what may count", "tTitleSelf": "Tax {0}: business year and reserve", "tRulesOf": "The {0} rules aren't in the tracker yet, so these figures use {1}'s.", "tKm": "One-way distance to work (km)", "tKmHint": "Counted from the first kilometre", "tDays": "Days at the workplace", "tDaysHint": "In the year", "tHo": "Days working from home", "tHoHint": "€6 a day, up to 210 days", "tZve": "Taxable income (optional)", "tZveHint": "From your last tax assessment, for a euro figure", "tKids": "Children in childcare", "tJoint": "Married, filing jointly", "tWk": "Work costs (Werbungskosten)", "tWork": "Work equipment and training", "tWorkSub": "Category Work costs, without union fees", "tWorkSubAll": "Category Work costs", "tPhone": "Phone and internet, work share", "tPhoneSub": "20% of the bill, up to €20 a month", "tCommute": "Commuting", "tCommuteSub": "{0} × {1} days", "tHome": "Working from home", "tHomeSub": "€6 a day, up to €1,260", "tWkSum": "Work costs", "tAllow": "Employee allowance, counted anyway", "tUnion": "Union fees", "tUnionSub": "On top of the allowance from 2026", "tExtra": "Counts for tax", "tExtraYes": "{0} of work costs count beyond the allowance: worth entering in your tax return.", "tUnionOnly": "Your other work costs stay within the allowance, but from 2026 union fees count on top of it: {0}, worth entering in your tax return.", "tExtraNo": "{0} below the allowance: the tax office counts the €1,230 anyway.", "tOther": "Special expenses (Sonderausgaben)", "tDonSub": "Keep the receipts; up to €300 the bank statement is enough", "tChildSub": "80% of {0} paid by transfer, up to €4,800 a child", "tSa": "Special expenses", "t35a": "Household help and tradespeople (§ 35a)", "t35aHelp": "Household services, paid by transfer", "t35aHelpSub": "Cleaning, garden, care: 20%, up to €4,000", "t35aCraft": "Tradespeople, paid by transfer", "t35aCraftSub": "20% of the labour, up to €1,200", "t35aMini": "Mini-job in the household", "t35aMiniSub": "20%, up to €510", "t35aSub": "Only the labour, travel and machine costs on the invoice count, not materials. The payee's name tells tradespeople from other services.", "t35aCredit": "Off your tax, at most", "tEffect": "What it could be worth", "tSave": "These deductions could lower your tax by about {0} (on a taxable income of {1}, deducting {2}).", "tSaveNeed": "Enter your taxable income above for a euro figure.", "tSaveCredit": "The household help and tradespeople credit comes on top: up to {0}, straight off the tax.", "tHealth": "Health costs this year: {0}. They only count above a reasonable burden that depends on income and family (1% to 7% of income).", "tIns": "Insurance payments: {0}. Some count as special expenses (health, care, liability, pension), within limits.", "tListEmp": "Year list for your tax return (CSV)", "tListSelf": "Year list for your tax advisor (CSV)", "tVat": "I charge VAT (not a Kleinunternehmer)", "tHeb": "Your town's trade tax multiplier (%)", "tHebHint": "Hebesatz; 410% is the 2025 average", "tDed": "Personal deductions (€ a year)", "tDedHint": "Health and pension insurance and other special expenses", "tDedFound": "Health and care insurance in your payments: about {0} for the year, which mostly counts.", "tDedUse": "Use it", "tPartner": "Partner's taxable income", "tEur": "Profit statement (EÜR) {0}, {1} months (€)", "tNet": "net of VAT", "tMeals": "70% counts", "tProfit": "Profit so far", "tCosts": "Business costs", "tGwg": "Equipment payments over €952 with VAT: {0}. These are usually depreciated over years, not deducted at once.", "tReserve": "Tax reserve (€)", "tFull": "Profit for the full year", "tFullSub": "Extrapolated from {0} months", "tEst": "Income tax", "tSoli": "Solidarity surcharge", "tGew": "Trade tax, after its credit", "tAlone": "Less the tax on your partner's income alone", "tAloneSub": "Filing jointly: the business carries what it adds", "tTotal": "Tax on the business for the year", "tDue": "Share for {0} months", "tPaid": "Prepayments paid (category Taxes)", "tKeep": "Still to put aside", "tShare": "Put aside about {0} of every payment you receive, net of VAT.", "tShareVat": "The VAT you charge goes to the tax office on top.", "tVatH": "VAT", "tVatLine": "VAT charged less VAT paid on business costs this year: about {0}. Paid to the tax office so far: {1}. (19% assumed throughout.)", "tKu": "Your business income passed a Kleinunternehmer limit (€25,000 last year or €100,000 this year): check with your Steuerberater whether you must charge VAT.", "d_rule": "Sorted by rules", "d_user": "Sorted by you", "d_memory": "Same payee as one you sorted", "d_model": "Learned from your choices (model)", "d_unsorted": "Not sorted", "dLearned": "Your {0} choices sorted {1} more payments to the same payees.", "dLearnedNone": "Sort a payment and the others to the same payee follow.", "dKept": "The tracker sorted {0} payments itself and you changed {1} of them: {2} kept as it sorted them.", "dRules": "The rules know about {0} names and words.", "lEmployee": "For freelancers and sole traders: the risk check on this site estimates what a bad year could cost a business. Choose Freelancer or Sole trader at the top to link it.", "lOn": "Share yearly totals with the risk check", "lWhat": "Off by default. When on, the totals below are kept in this browser for the risk check on this site: never single payments, and nothing is sent anywhere. The risk check leaves its bad-year figure here.", "lTotals": "Totals, {0} to {1}, as a year (€)", "lRev": "Business income, net", "lFood": "Goods and materials", "lRent": "Premises", "lFuel": "Travel and vehicle", "lEbit": "Profit before interest", "lSurplus": "Usual money left a month", "lCash": "Account balance", "lNeed": "Needs a complete month of payments.", "lOpen": "Open the risk check with these figures", "lBack": "Risk check ({0} data): a bad year could cost your business {1}, {2} of its profit.", "lBackMonths": "At your usual {0} left a month, a buffer that size takes about {1} months to save.", "csvHead": "date|payee|text|booking type|amount|category|sorted by|tax note", "hw_rule": "rule", "hw_user": "you", "hw_memory": "same payee", "hw_model": "model", "csvTaxHead": "date|payee|text|amount|category|tax line|note", "csvCash": "cash: keep the receipt", "csvYearHead": "month|income|fixed costs|living costs|business costs|taxes|left over", "tl_work": "Work costs (Werbungskosten): equipment, training, fees", "tl_union": "Work costs (Werbungskosten): union fee, on top of the allowance from 2026", "tl_telecom": "Work costs (Werbungskosten): phone and internet, 20% up to €20 a month", "tl_donations": "Special expenses (Sonderausgaben): donations", "tl_childcare": "Special expenses (Sonderausgaben): childcare, 80%", "tl_household": "§ 35a: household services or tradespeople, labour part", "tl_insurance": "Special expenses (Sonderausgaben): insurance, if deductible", "tl_health": "Extraordinary burden (außergewöhnliche Belastung), above the reasonable burden", "tl_bizincome": "EÜR: business income", "tl_biz_goods": "EÜR: goods, materials, subcontractors", "tl_biz_equipment": "EÜR: equipment, software, office (over €800 net: depreciation)", "tl_biz_premises": "EÜR: premises", "tl_biz_travel": "EÜR: travel and vehicle", "tl_biz_meals": "EÜR: business meals, 70% deductible", "tl_biz_other": "EÜR: other business costs", "tl_taxes": "Tax payment", "fileAll": "payments.csv", "fileTax": "tax-list-{0}.csv", "fileYear": "year-{0}.csv", "fileBackup": "expense-tracker-backup-{0}.json", "filePdfMonth": "expense-report-{0}.pdf", "filePdfYear": "expense-report-{0}.pdf", "restored": "Backup restored: {0} payments.", "errBackup": "This is not a backup from this page.", "errPdf": "The PDF tool could not be loaded.", "pdfTitle": "Expense tracker · Macro Risk Monitor", "pdfSub": "Made in your browser on {0}. Figures in euros.", "pdfFoot": "Made in your browser from your bank exports and your own entries. Not tax advice; general German rules for 2026.", "pdfOutline": "outline", "pdfFilled": "filled", "advice": "What stands out", "byCat": "By category", "regular": "Regular payments", "y_cats": "Spending by category", "share": "Share", "deleted": "Payment deleted.", "deletedAll": "Everything this page saved is deleted.", "emptyNow": "No payments left.", "dDelete": "Delete everything", "dDeleteSure": "Click again to delete everything"}, "root": "../", "count": "https://mrm-assistant.eidenwilson.workers.dev", "exampleEnd": "2026-11", "exampleSet": {"employee": {"km": 12, "days": 180, "hoDays": 40}, "freelancer": {"vat": true, "hebesatz": 410}}, "exampleFix": {"employee": {"vinzenzmurr": "groceries", "franziskaner": "eatingout", "pommes boutique": "eatingout", "bavaria filmstadt": "leisure", "bergsport hinterhuber": "leisure", "oberpollinger": "shopping", "schuh bertl": "shopping", "kustermann": "shopping", "sport schuster": "shopping", "ganz anders": "eatingout", "konsum": "groceries", "bio laden": "groceries", "kaffeeroesterei gang": "eatingout", "kaufhaus kirchberger": "groceries", "feinkost yildiz": "groceries"}, "freelancer": {"vinzenzmurr": "groceries", "franziskaner": "eatingout", "pommes boutique": "eatingout", "bavaria filmstadt": "leisure", "bergsport hinterhuber": "leisure", "oberpollinger": "shopping", "schuh bertl": "shopping", "kustermann": "shopping", "sport schuster": "shopping", "ganz anders": "eatingout", "konsum": "groceries", "bio laden": "groceries", "kaffeeroesterei gang": "eatingout", "kaufhaus kirchberger": "groceries", "feinkost yildiz": "groceries", "stadtwerk kommunikation": "bizincome", "cyberport": "biz_equipment"}}};</script>
+<script src="../assets/tracker.js?v=e87783ab" defer></script>
+</body>
+</html>

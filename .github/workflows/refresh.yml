@@ -75,6 +75,7 @@ jobs:
           pytest
           python tests/test_page.py
           python tests/test_site.py
+          python tests/test_tracker.py
       - name: Monthly alert email (sent only when new data arrived and BUTTONDOWN_API_KEY is set)
         if: steps.new.outputs.page == 'true'
         env:

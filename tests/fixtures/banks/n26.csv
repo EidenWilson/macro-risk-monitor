@@ -1,0 +1,5 @@
+"Booking Date","Value Date","Partner Name","Partner Iban",Type,"Payment Reference","Account Name","Amount (EUR)","Original Amount","Original Currency","Exchange Rate"
+2026-11-28,2026-11-28,"Nordwind Logistik GmbH",DE89370400440532013000,"Credit Transfer","Lohn/Gehalt 11/2026","Main Account",3184.55,,,
+2026-11-27,2026-11-27,"REWE Markt",,Presentment,-,"Main Account",-23.45,,,
+2026-11-26,2026-11-26,"Uber Eats",,Presentment,-,"Main Account",-31.2,-31.2,EUR,1.0
+2026-11-25,2026-11-25,"Starbucks Seattle",,Presentment,-,"Main Account",-4.62,-5.40,USD,0.8556

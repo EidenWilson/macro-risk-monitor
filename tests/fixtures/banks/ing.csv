@@ -1,0 +1,18 @@
+Umsatzanzeige;Datei erstellt am: 30.11.2026 10:15
+;Letztes Update: aktuell
+
+IBAN;DE12 5001 0517 1234 5678 90
+Kontoname;Girokonto
+Bank;ING
+Kunde;Lena Hoffmann
+Zeitraum;01.11.2026 - 30.11.2026
+Saldo;2.345,67;EUR
+
+Sortierung;Datum absteigend
+
+In der CSV-Datei finden Sie alle bereits gebuchten Umsätze. Die vorgemerkten Umsätze werden nicht aufgenommen, auch wenn sie in Ihrem Internetbanking angezeigt werden.
+
+Buchung;Wertstellungsdatum;Auftraggeber/Empfänger;Buchungstext;Verwendungszweck;Saldo;Währung;Betrag;Währung
+28.11.2026;28.11.2026;Nordwind Logistik GmbH;Gehalt/Rente;Lohn/Gehalt 11/2026;2.345,67;EUR;3.184,55;EUR
+27.11.2026;27.11.2026;VISA REWE MARKT GMBH;Lastschrift;NR XXXX 1234 MUENCHEN KAUFUMSATZ 26.11 183022 ARN74773;-838,88;EUR;-23,45;EUR
+01.11.2026;01.11.2026;Isarblick Hausverwaltung GmbH;Dauerauftrag;Miete November;-815,43;EUR;-1.180,00;EUR

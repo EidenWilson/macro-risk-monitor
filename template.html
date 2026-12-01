@@ -483,7 +483,7 @@ svg.chart{width:100%;height:auto}
   <section class="sources" aria-labelledby="h-src">
     <h2 id="h-src" data-t="srcTitle">Where the numbers come from</h2>
     <p id="srcText"></p>
-    <p class="src-links"><button type="button" class="linkbtn" id="srcRel" data-need="pro" data-t="relTitle">How reliable is this?</button><a id="lnkAdvisors" data-t="footAdvisors" href="https://eidenwilson.github.io/macro-risk-monitor/advisors/">For tax advisors and banks</a><a id="lnkPortfolio" data-t="footPortfolio" href="https://eidenwilson.github.io/macro-risk-monitor/portfolio/">Portfolio stress test</a></p>
+    <p class="src-links"><button type="button" class="linkbtn" id="srcRel" data-need="pro" data-t="relTitle">How reliable is this?</button><a id="lnkAdvisors" data-t="footAdvisors" href="https://eidenwilson.github.io/macro-risk-monitor/advisors/">For tax advisors and banks</a><a id="lnkTracker" data-t="footTracker" href="https://eidenwilson.github.io/macro-risk-monitor/tracker/">Expense tracker</a><a id="lnkPortfolio" data-t="footPortfolio" href="https://eidenwilson.github.io/macro-risk-monitor/portfolio/">Portfolio stress test</a></p>
     <details class="src-more"><summary data-t="srcMore">Sources and method in full</summary><p id="foot1"></p><p id="foot2"></p></details>
   </section>
   <div class="presets" role="group"><span data-t="tryExample">Try an example:</span><span id="presets" style="display:contents"></span></div>
@@ -696,7 +696,7 @@ svg.chart{width:100%;height:auto}
     <h2 id="h-up" data-t="upTitle">Import from your accounts</h2>
     <p class="note" data-t="upNote">Upload a trial balance (Summen- und Saldenliste) exported as CSV from DATEV or your tax advisor. The file stays in your browser. Accounts are mapped using the SKR03 or SKR04 chart of accounts.</p>
     <div class="drop" id="drop"><span data-t="dropHere">Drop a CSV file here, or</span> <label class="linkbtn" style="cursor:pointer"><input type="file" id="file" accept=".csv,.txt" hidden><span data-t="chooseFile">choose a file</span></label></div>
-    <div class="row" style="margin-bottom:12px"><button type="button" class="btn" id="sampleCsv" data-t="sampleCsv">Use a sample export</button><button type="button" class="btn" id="tplCsv" data-t="tplCsv">Download a template</button>
+    <div class="row" style="margin-bottom:12px"><button type="button" class="btn" id="sampleCsv" data-t="sampleCsv">Use a sample export</button><button type="button" class="btn" id="tplCsv" data-t="tplCsv">Download a template</button><button type="button" class="btn" id="trackerBtn" data-t="fromTracker" hidden>From your expense tracker</button>
       <label class="small"><span data-t="chart">Chart of accounts</span> <select id="skr"><option value="auto" data-t="auto">Auto</option><option value="03">SKR03</option><option value="04">SKR04</option></select></label></div>
     <div id="upResult"></div>
     <div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="upClose" data-t="cancel">Cancel</button><button type="button" class="btn primary" id="upApply" disabled data-t="apply">Use these figures</button></div>
@@ -955,7 +955,7 @@ function fillForm() {
   CHECKS.forEach(k => $(k).checked = !!V[k]);
   $('threshold').value = state.threshold;
   const note = state.client ? state.name : (t('presetNotes')[state.preset] + t('change'));
-  $('presetNote').textContent = state.imported ? t('imported') : note;
+  $('presetNote').textContent = state.imported ? importedName() : note;
   outputs();
 }
 function outputs() {
@@ -1029,7 +1029,7 @@ function hero(v) {
   $('pbLegend').innerHTML = `<table><thead><tr><td></td><th scope="col">€</th>${pos ? `<th scope="col">${pctSign()}</th>` : ''}</tr></thead><tbody>` +
     row(t('ebit'), v.ebit, 100) + row(t('badYear'), -lost, -lostPct, 'neg') + row(t('keep'), left, 100 - lostPct, left < 0 ? 'sum neg' : 'sum') +
     `</tbody></table><p class="ledger-note"><span>${t('typical')} <b>${seur(p50)}</b></span><span>${t('basedOn', num(o.s.length), reg)}</span></p>`;
-  const name = state.client ? state.name : state.imported ? t('imported') : t('presetNames')[state.preset];
+  const name = state.client ? state.name : state.imported ? importedName() : t('presetNames')[state.preset];
   const alarm = pos && share > state.threshold;
   const al = $('alert'); al.classList.toggle('on', alarm); al.innerHTML = alarm ? `<span class="hl">${t('alertOn', esc(name), pc(share), pc(state.threshold))}</span>` : '';
   const sum = t('barSum', neur(-loss), pos ? pc(share) : '');
@@ -1608,17 +1608,39 @@ function parseSusa(text, skrSel) {
   const opex = sumR(M.opex) - (skr === '03' ? 0 : 0); out.ebit = out.rev - opex;
   return {recs, skr, out, M};
 }
-let pending = null;
+let pending = null, pendingForm = null;
 function showParse(res) {
   if (!res || !res.recs.length) { $('upResult').innerHTML = `<p class="note">${t('upNone')}</p>`; $('upApply').disabled = true; pending = null; return; }
   const C = t('upCols'), lab = {rev:t('rev'), ebit:t('ebit'), food:t('food'), payroll:t('payroll'), rent:t('rent'), energy:t('energy'), fuel:t('fuel'), loan:t('loan'), cash:t('cash')};
   const rng = k => k === 'ebit' ? (res.skr === '03' ? '8000–8999 − 3000–4999' : '4000–4999 − 5000–6999') : (res.M[k] || []).map(([a, b]) => String(a).padStart(4, '0') + '–' + String(b).padStart(4, '0')).join(', ');
   $('upResult').innerHTML = `<p class="note">${t('upFound', 'SKR' + res.skr, res.recs.length)}</p><div class="scroll"><table><thead><tr><th>${C[0]}</th><th>${C[1]}</th><th class="n">${C[2]}</th></tr></thead><tbody>${Object.keys(lab).map(k => `<tr><td>${lab[k]}</td><td class="small">${rng(k)}</td><td class="n">${eurN(res.out[k])}</td></tr>`).join('')}</tbody></table></div>`;
-  $('upApply').disabled = false; pending = res.out;
+  $('upApply').disabled = false; pending = res.out; pendingForm = null;
 }
+/* ---------------- from the expense tracker ----------------
+   The expense tracker (/tracker/) keeps yearly totals in this browser's storage only when its visitor turns the link on
+   (mrm-link), and only totals. The import dialog offers them like a trial balance. While those figures are on the
+   page, the bad year goes back to the tracker (mrm-link-back), which shows it as a buffer to save for. Nothing leaves
+   the browser. ?from=tracker (the tracker's button) opens the dialog with them on any plan. */
+const trackerLink = () => { try { const L = JSON.parse(localStorage.getItem('mrm-link')); return L && L.source === 'tracker' && typeof L.rev === 'number' ? L : null; } catch (e) { return null; } };
+const importedName = () => t(state.imported === 'tracker' ? 'importedTracker' : 'imported');
+function showTracker() {
+  const L = trackerLink(); if (!L) return;
+  const C = t('upCols'), lab = {rev:t('rev'), ebit:t('ebit'), food:t('food'), rent:t('rent'), fuel:t('fuel'), cash:t('cash'), surplus:t('surplus')};
+  const ks = Object.keys(lab).filter(k => typeof L[k] === 'number');
+  $('upResult').innerHTML = `<p class="note">${t('ftFound', mRange(L.from, L.to))}</p><div class="scroll"><table><thead><tr><th>${C[0]}</th><th class="n">${C[2]}</th></tr></thead><tbody>${ks.map(k => `<tr><td>${lab[k]}</td><td class="n">${eurN(L[k])}</td></tr>`).join('')}</tbody></table></div>`;
+  pending = Object.fromEntries(ks.map(k => [k, L[k]])); pendingForm = L.form === 'trade' ? 'trade' : 'free'; $('upApply').disabled = false;
+}
+function writeBack(v) {
+  try {
+    if (!trackerLink()) return;
+    const lost = rnd(Math.max(0, -LAST.hero.p5));
+    localStorage.setItem('mrm-link-back', JSON.stringify({at:new Date().toISOString(), asOf:D.current.asOf, lost, ebit:v.ebit, share:v.ebit > 0 ? lost / v.ebit : null}));
+  } catch (e) {}
+}
+$('trackerBtn').onclick = showTracker;
 let lastText = '';
 const parseNow = () => { if (lastText) showParse(parseSusa(lastText, $('skr').value)); };
-$('openUpload').onclick = () => { $('upModal').hidden = false; };
+$('openUpload').onclick = () => { $('trackerBtn').hidden = !trackerLink(); $('upModal').hidden = false; };
 $('upClose').onclick = () => { $('upModal').hidden = true; };
 $('upModal').addEventListener('click', e => { if (e.target === $('upModal')) $('upModal').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('upModal').hidden) $('upModal').hidden = true; else if (!$('planModal').hidden) closePlans(); else if (chat.open) setChat(false); else if ($('inputs').classList.contains('open')) $('closeSheet').click(); });
@@ -1629,7 +1651,15 @@ $('file').onchange = e => { if (e.target.files[0]) readFile(e.target.files[0]); 
 ['dragover', 'dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
-$('upApply').onclick = () => { if (!pending) return; Object.entries(pending).forEach(([k, x]) => { if (x > 0 || k === 'ebit') V[k] = Math.round(x); }); state.imported = true; state.client = null; $('upModal').hidden = true; fillForm(); renderPresets(); update(); count('datev'); };
+$('upApply').onclick = () => {
+  if (!pending) return;
+  if (pendingForm) {   // from the expense tracker: a freelancer or sole trader, so what it can't know starts at zero
+    Object.assign(V, {payroll:0, energy:0, usd:0, loan:0, fuel:0, food:0, rent:0, beta:1, demandIdx:'ip', taxForm:pendingForm});
+    Object.entries(pending).forEach(([k, x]) => { V[k] = Math.round(x); });
+    if (V.rev > 0) V.margin = Math.max(5, Math.min(100, Math.round((V.rev - V.food) / V.rev * 100)));
+  } else Object.entries(pending).forEach(([k, x]) => { if (x > 0 || k === 'ebit') V[k] = Math.round(x); });
+  state.imported = pendingForm ? 'tracker' : true; state.client = null; $('upModal').hidden = true; fillForm(); renderPresets(); update(); count(pendingForm ? 'tracker' : 'datev');
+};
 $('tplCsv').onclick = async () => { const data = TEMPLATE_CSV + SAMPLE_CSV.split('\n').slice(1).join('\n'); const dl = await window.claude?.use?.('downloads');
   if (dl) { try { await dl.save({filename:'susa-template.csv', data}); } catch (e) {} return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'text/csv'})); a.download = 'susa-template.csv'; a.click(); };
@@ -1650,7 +1680,7 @@ const PDF_OK = /^[ -~\u00a0-\u00ff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”
 const pdfChar = c => { if (PDF_OK.test(c)) return c; const b = c.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return {'ł':'l', 'Ł':'L', 'đ':'d', 'Đ':'D', 'ı':'i'}[c] || (PDF_OK.test(b) ? b : '?'); };
 const pdfText = x => [...String(x).replace(/[−‒]/g, '-').replace(/→/g, '->').replace(/←/g, '<-').replace(/[\u2007\u2009\u202f]/g, ' ').replace(/[\u200b-\u200f\u061c\u2066-\u2069]/g, '')].map(pdfChar).join('');
 const plain = h => h.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-const reportName = () => state.client ? state.name : (state.imported ? t('imported') : t('presetNames')[state.preset]);
+const reportName = () => state.client ? state.name : (state.imported ? importedName() : t('presetNames')[state.preset]);
 const reportByline = name => `${t('report').business}: ${name}   ·   ${t('report').prepared}: ${new Date().toLocaleDateString(loc())}   ·   ${t('dataThrough', month(D.current.asOf))}`;
 // any CSS colour as [r, g, b], for the PDF
 const rgbOf = c => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = '#000'; x.fillStyle = c; const h = x.fillStyle;
@@ -1849,7 +1879,7 @@ dlMenu.addEventListener('keydown', e => {
 document.addEventListener('click', e => { if (!dlMenu.hidden && !e.target.closest('.dl')) dlOpen(false); });
 $('pdfFig').onclick = () => { dlOpen(false); makePdf('figures'); };
 $('pdfCht').onclick = () => { dlOpen(false); makePdf('charts'); };
-$('forget').onclick = () => { try { ['mrm3', LOCAL_KEY, AC_KEY, SEEN_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {} used = false; location.reload(); };
+$('forget').onclick = () => { try { ['mrm3', LOCAL_KEY, AC_KEY, SEEN_KEY, 'mrm-link-back'].forEach(k => localStorage.removeItem(k)); } catch (e) {} used = false; location.reload(); };
 
 /* ---------------- since the last visit (Business) ----------------
    The page remembers, in this browser only, the data month, the economy's phase and each saved business's risk the
@@ -2034,7 +2064,7 @@ function runTool(name, input, act) {
 // what the model knows about the page when a question starts
 function assistantContext() {
   const v = {...V}, h = LAST.hero, c = LAST.cash, cur = D.current, hc = hedgeCost(v), o = outcomes(hedged(v), state.mode, hc), cl = current();
-  const business = {label:cl ? codeFor(cl) : state.imported ? 'figures imported from accounts' : T.en.presetNotes[state.preset]};
+  const business = {label:cl ? codeFor(cl) : state.imported === 'tracker' ? 'figures from the owner\'s expense tracker' : state.imported ? 'figures imported from accounts' : T.en.presetNotes[state.preset]};
   for (const [n, [k]] of Object.entries(FIELDS)) business[n] = V[k];
   Object.assign(business, {sales_follow:T.en.demandOpts[effDemand(v) || 'none'], purchase_prices_follow:T.en.inputOpts[effInput(v)], negative_euribor_counts_as_zero:!!V.floor});
   const lines = cats => { const by = {}; for (const k in cats) if (Math.abs(cats[k]) >= 50) by[LINE[k]] = r100(-cats[k]); return by; };
@@ -2266,7 +2296,7 @@ function bubble(m, i) {
 }
 function chatHeader() {
   const c = current();
-  $('chatSub').textContent = c ? c.name : state.imported ? t('imported') : t('presetNames')[state.preset];
+  $('chatSub').textContent = c ? c.name : state.imported ? importedName() : t('presetNames')[state.preset];
 }
 function renderChat() {
   chatHeader();
@@ -2397,7 +2427,7 @@ function applyLang() {
   $('srcText').textContent = t('srcText', month(D.current.asOf));
   if (window.MRM_LEGAL) { $('legal').hidden = false; $('legal').innerHTML = `<a href="impressum.html">${t('legalNotice')}</a><a href="datenschutz.html">${t('privacy')}</a>`; }
   const SITE = 'https://eidenwilson.github.io/macro-risk-monitor/', sub = LANG === 'de' ? 'de/' : '';   // the pages around the tool exist in English and German
-  $('lnkAdvisors').href = `${SITE}advisors/${sub}`; $('lnkPortfolio').href = `${SITE}portfolio/${sub}`;
+  $('lnkAdvisors').href = `${SITE}advisors/${sub}`; $('lnkPortfolio').href = `${SITE}portfolio/${sub}`; $('lnkTracker').href = `${SITE}tracker/${sub}`;
   $('upsList').innerHTML = t('upsList').map(x => `<li>${x}</li>`).join('');
   $('relBtn').textContent = t($('relBody').hidden ? 'show' : 'hide');
   $('chatInput').placeholder = t('chatPh');
@@ -2441,6 +2471,7 @@ function update() {
   LAST.hero = hero(v);
   LAST.cash = cashCard(v); calendar(v); waterfall(v); LAST.hedges = hedgeCard(v); distribution(v);
   LAST.tax = taxCard(v, LAST.hero.p5);
+  if (state.imported === 'tracker') writeBack(v);
   LAST.drivers = tailDrivers(v);
   renderTiles(LAST.hero);
   if (chat.open) chatHeader();
@@ -2472,6 +2503,7 @@ applyLang();
 initStore();
 initAssistant();
 count('view');
+try { if (new URLSearchParams(location.search).get('from') === 'tracker' && trackerLink()) { $('trackerBtn').hidden = false; $('upModal').hidden = false; showTracker(); } } catch (e) {}
 const redraw = () => { compass(); timeline(); regimeCard(); update(); };
 let lastW = innerWidth, rz = 0;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 24) { lastW = innerWidth; for (const k in CW) delete CW[k]; redraw(); } }, 150); });

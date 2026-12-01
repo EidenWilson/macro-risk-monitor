@@ -1,0 +1,11 @@
+;
+"Umsätze Girokonto";"Zeitraum: 30 Tage";
+"Neuer Kontostand";"2.345,67 EUR";
+
+"Buchungstag";"Wertstellung (Valuta)";"Vorgang";"Buchungstext";"Umsatz in EUR";
+"offen";"--";"Lastschrift / Belastung";"Auftraggeber: Netflix International B.V. Buchungstext: Netflix Monatsabo Ref. 7Y2C21";"-15,99";
+"28.11.2026";"28.11.2026";"Lastschrift / Belastung";"Auftraggeber: REWE Markt GmbH Buchungstext: REWE SAGT DANKE 12345 Ref. 4G2C21S6K1234567/1";"-23,45";
+"27.11.2026";"27.11.2026";"Übertrag / Überweisung";"Empfänger: Isarblick Hausverwaltung Kto/IBAN: DE12500105170000000000 BLZ/BIC: INGDDEFFXXX Buchungstext: Miete Dezember Ref. 3K2C21S6K1234568/2";"-1.180,00";
+"26.11.2026";"26.11.2026";"Kontoübertrag";"Auftraggeber: Nordwind Logistik GmbH Buchungstext: Lohn/Gehalt 11/2026 Ref. 1A2C21";"3.184,55";
+
+"Alter Kontostand";"1.234,56 EUR";

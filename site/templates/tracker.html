@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero tr-hero">
+  <div class="wrap">
+    <div>
+      <h1>{{ t.h1 }}</h1>
+      <p class="lead">{{ t.lead }}</p>
+      <p class="lead small">{{ t.privacy }}</p>
+      <p class="cover small" id="cover" aria-live="polite"></p>
+    </div>
+    <div class="exhibit tr-in">
+      <div class="drop" id="drop">
+        <p>{{ t.drop }}</p>
+        <div class="actions" style="margin-top:0">
+          <input type="file" id="file" accept=".csv,.txt,.json,text/csv,application/json" class="sr" multiple>
+          <label class="btn primary" for="file">{{ t.choose }}</label>
+          <span class="examples" id="examples"><button type="button" class="btn" data-ex="employee">{{ t.ex_employee }}</button><button type="button" class="btn" data-ex="freelancer">{{ t.ex_freelancer }}</button></span>
+        </div>
+        <p class="small">{{ t.banks }}</p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <form class="mapper" id="mapper" hidden>
+        <p class="small">{{ t.map_p }}</p>
+        <label class="fld wide"><span>{{ t.map_head }}</span><select id="mapHead"></select></label>
+        <div class="grid4">
+          <label class="fld"><span>{{ t.map_date }}</span><select id="mapDate"></select></label>
+          <label class="fld"><span>{{ t.map_amount }}</span><select id="mapAmount"></select></label>
+          <label class="fld"><span>{{ t.map_who }}</span><select id="mapWho"></select></label>
+          <label class="fld"><span>{{ t.map_what }}</span><select id="mapWhat"></select></label>
+        </div>
+        <div class="actions tight"><button class="btn primary" type="submit">{{ t.map_go }}</button><button class="btn" type="button" id="mapCancel">{{ t.map_cancel }}</button></div>
+      </form>
+      <form class="quick" id="quick" novalidate>
+        <h2>{{ t.quick_h }}</h2>
+        <div class="qrow">
+          <label class="fld"><span>{{ t.q_amount }}</span><input id="qAmount" inputmode="decimal" autocomplete="off" placeholder="{{ t.q_amount_ph }}"></label>
+          <fieldset class="qdir"><legend class="sr">{{ t.q_dir }}</legend><label><input type="radio" name="qDir" value="-1" checked> {{ t.q_out }}</label><label><input type="radio" name="qDir" value="1"> {{ t.q_in }}</label></fieldset>
+          <label class="fld grow"><span>{{ t.q_what }}</span><input id="qWhat" autocomplete="off" list="qWho" placeholder="{{ t.q_what_ph }}"></label>
+          <label class="fld"><span>{{ t.q_cat }}</span><select id="qCat"></select></label>
+          <label class="fld"><span>{{ t.q_date }}</span><input id="qDate" type="date"></label>
+          <button class="btn primary" type="submit">{{ t.q_add }}</button>
+        </div>
+        <datalist id="qWho"></datalist>
+        <p class="small" id="qHint" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="tr-bar"><div class="wrap">
+    <div class="tabs tr-tabs" id="tabs" role="tablist" aria-label="{{ t.tabs_label }}">
+      {% for k, label in t.tabs %}<button type="button" class="tab" role="tab" id="tab-{{ k }}" aria-controls="p-{{ k }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ label }}</button>{% endfor %}
+    </div>
+    <label class="profile"><span>{{ t.profile_l }}</span><select id="profile">{% for k, label in t.profiles %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></label>
+  </div></div>
+
+  <section class="sec tr-p" id="p-month" role="tabpanel" aria-labelledby="tab-month" tabindex="0">
+    <div class="wrap">
+      <div class="mhead"><button type="button" class="btn step" id="mPrev" aria-label="{{ t.prev }}">‹</button><h2 id="mTitle"></h2><button type="button" class="btn step" id="mNext" aria-label="{{ t.next }}">›</button><span class="small" id="mNote"></span></div>
+      <div class="figs" id="mFigs"></div>
+      <div class="cols2">
+        <div class="exhibit"><div class="label">{{ t.statement }}</div><table class="ledger" id="mLedger"></table></div>
+        <div class="exhibit"><div class="label">{{ t.advice }}</div><ul class="advice" id="mAdvice"></ul></div>
+      </div>
+      <div class="exhibit spaced"><div class="label">{{ t.by_cat }}</div><div class="scroll" tabindex="0" role="region" aria-label="{{ t.by_cat }}"><table class="tbl cats" id="mCats"></table></div><p class="small">{{ t.budget_note }}</p></div>
+      <div class="exhibit spaced"><div class="label">{{ t.regular }}</div><p id="mRegSum"></p><div class="scroll" tabindex="0" role="region" aria-label="{{ t.regular }}"><table class="tbl" id="mRegs"></table></div></div>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-pay" role="tabpanel" aria-labelledby="tab-pay" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="mhead"><button type="button" class="btn step" id="pPrev" aria-label="{{ t.prev }}">‹</button><h2 id="pTitle"></h2><button type="button" class="btn step" id="pNext" aria-label="{{ t.next }}">›</button></div>
+      <div class="ptools">
+        <div class="tabs" id="pFilter" role="group" aria-label="{{ t.filter_label }}"></div>
+        <label class="search"><span class="sr">{{ t.search_label }}</span><input id="pSearch" type="search" placeholder="{{ t.search_ph }}" autocomplete="off"></label>
+      </div>
+      <p class="status" id="pStatus" role="status" aria-live="polite"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="{{ t.pay_label }}"><table class="tbl pays" id="pTable"></table></div>
+      <p class="small">{{ t.pay_note }}</p>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-year" role="tabpanel" aria-labelledby="tab-year" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="mhead"><h2 id="yTitle"></h2><div class="tabs" id="yTabs" role="group" aria-label="{{ t.years_label }}"></div></div>
+      <div class="figs" id="yFigs"></div>
+      <figure class="chart" id="yChart"></figure>
+      <div class="scroll" tabindex="0" role="region" aria-label="{{ t.y_table }}"><table class="tbl ytbl" id="yTable"></table></div>
+      <div class="cols2">
+        <div class="exhibit"><div class="label">{{ t.y_cats }}</div><ul class="rank" id="yCats"></ul></div>
+        <div class="exhibit"><div class="label">{{ t.prices_h }}</div><div id="yPrices"></div></div>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="yPdf">{{ t.y_pdf }}</button><button type="button" class="btn" id="yCsv">{{ t.y_csv }}</button></div>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-tax" role="tabpanel" aria-labelledby="tab-tax" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="mhead"><h2 id="tTitle"></h2><div class="tabs" id="tYears" role="group" aria-label="{{ t.years_label }}"></div></div>
+      <p class="prose">{{ t.tax_lead }}</p>
+      <p class="flag-p" id="tRules" hidden></p>
+      <form class="tin" id="tIn"></form>
+      <div id="tBody"></div>
+      <div class="actions"><button type="button" class="btn" id="tCsv"><span id="tList"></span></button></div>
+      <p class="small tfoot">{{ t.tax_foot }}</p>
+    </div>
+  </section>
+
+  <section class="sec tr-p" id="p-data" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="cols2">
+        <div class="exhibit"><div class="label">{{ t.d_sort }}</div><div id="dSort"></div></div>
+        <div class="exhibit"><div class="label">{{ t.d_link }}</div><div id="dLink"></div></div>
+      </div>
+      <div class="cols2">
+        <div class="exhibit"><div class="label">{{ t.d_reports }}</div><div class="actions tight"><button type="button" class="btn" id="dPdfM">{{ t.d_pdf_month }}</button><button type="button" class="btn" id="dPdfY">{{ t.d_pdf_year }}</button><button type="button" class="btn" id="dCsv">{{ t.d_csv }}</button></div><p class="status" id="dStatus" role="status" aria-live="polite"></p></div>
+        <div class="exhibit"><div class="label">{{ t.d_backup }}</div><div class="actions tight"><button type="button" class="btn" id="dBackup">{{ t.d_backup_btn }}</button><input type="file" id="dRestore" accept=".json,application/json" class="sr"><label class="btn" for="dRestore">{{ t.d_restore }}</label></div><p class="small">{{ t.d_backup_note }}</p></div>
+      </div>
+      <div class="exhibit spaced"><div class="label">{{ t.d_delete_h }}</div><p class="small">{{ t.d_delete_p }}</p><div class="actions tight"><button type="button" class="btn" id="dDelete">{{ t.d_delete }}</button></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="sec" aria-labelledby="h-method">
+  <div class="wrap">
+    <div class="head"><h2 id="h-method">{{ t.s_method }}</h2></div>
+    <div class="prose method">{% for p in t.method %}<p>{{ p | safe }}</p>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.TR = {{ tr | safe }};</script>
+<script src="{{ root }}assets/tracker.js?v={{ v.tr }}" defer></script>
+{% endblock %}

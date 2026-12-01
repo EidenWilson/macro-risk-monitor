@@ -30,6 +30,7 @@
   <a class="brand" href="{{ tool }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.6v20.8M1.6 12h20.8" stroke="currentColor" stroke-width="1.15"/><circle cx="16.8" cy="7.2" r="3.1" fill="#b3261e"/></svg><span>Macro Risk Monitor</span></a>
   <nav class="site-nav" aria-label="{{ c.nav_label }}">
     <a href="{{ tool }}">{{ c.nav_tool }}</a>
+    <a href="{{ root }}tracker/{{ 'de/' if lang == 'de' }}"{% if key == 'tracker' %} aria-current="page"{% endif %}>{{ c.nav_tracker }}</a>
     <a href="{{ root }}portfolio/{{ 'de/' if lang == 'de' }}"{% if key == 'portfolio' %} aria-current="page"{% endif %}>{{ c.nav_portfolio }}</a>
     <a href="{{ root }}advisors/{{ 'de/' if lang == 'de' }}"{% if key == 'advisors' %} aria-current="page"{% endif %}>{{ c.nav_advisors }}</a>
   </nav>
@@ -42,6 +43,7 @@
   <p>{{ c.foot_note }}</p>
   <nav aria-label="{{ c.foot_label }}">
     <a href="{{ tool }}">{{ c.nav_tool }}</a>
+    <a href="{{ root }}tracker/{{ 'de/' if lang == 'de' }}">{{ c.nav_tracker }}</a>
     <a href="{{ root }}portfolio/{{ 'de/' if lang == 'de' }}">{{ c.nav_portfolio }}</a>
     <a href="{{ root }}advisors/{{ 'de/' if lang == 'de' }}">{{ c.nav_advisors }}</a>
     <a href="https://github.com/EidenWilson/macro-risk-monitor">{{ c.foot_code }}</a>

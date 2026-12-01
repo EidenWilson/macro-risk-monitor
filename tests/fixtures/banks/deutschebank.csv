@@ -1,0 +1,10 @@
+Umsätze Girokonto;;;;;;;;;;;;;;;;
+Kundennummer: 123 4567890 00;;;;;;;;;;;;;;;;
+01.11.2026 - 30.11.2026;;;;;;;;;;;;;;;;
+Letzter Kontostand;;;;2.345,67;EUR;;;;;;;;;;;
+Vorgemerkte und noch nicht gebuchte Umsätze sind nicht Bestandteil dieser Übersicht.;;;;;;;;;;;;;;;;
+Buchungstag;Wert;Umsatzart;Begünstigter / Auftraggeber;Verwendungszweck;IBAN;BIC;Kundenreferenz;Mandatsreferenz ;Gläubiger ID;Fremde Gebühren;Betrag;Abweichender Empfänger;Anzahl der Aufträge;Anzahl der Schecks;Soll;Haben;Währung
+28.11.2026;28.11.2026;Kartenzahlung;REWE Markt GmbH;REWE SAGT DANKE//Muenchen;;;;;;;;;;;-23,45;;EUR
+28.11.2026;28.11.2026;SEPA-Überweisung an;Isarblick Hausverwaltung GmbH;Miete Dezember;DE12500105170000000000;INGDDEFFXXX;;;;;;;;;-1.180,00;;EUR
+30.11.2026;30.11.2026;SEPA-Gutschrift von;Nordwind Logistik GmbH;Lohn/Gehalt 11/2026;DE89370400440532013000;COBADEFFXXX;;;;;;;;;;3.184,55;EUR
+Kontostand;30.11.2026;;;2.345,67;EUR;;;;;;;;;;;

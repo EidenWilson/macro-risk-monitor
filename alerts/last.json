@@ -1,11 +1,11 @@
 {
- "asOf": "2026-10",
- "since": "2026-05",
- "regime": "Stagflation",
- "euribor": 2.635,
- "hicp": 2.9,
- "energy": 10.9,
- "ip": 0.9,
+ "asOf": "2026-11",
+ "since": "2026-11",
+ "regime": "Overheating",
+ "euribor": 2.787,
+ "hicp": 2.7,
+ "energy": 7.9,
+ "ip": -2.6,
  "minWage": {
   "from": 13.9,
   "to": 14.6,
@@ -13,35 +13,35 @@
  },
  "examples": {
   "restaurant": {
-   "share": 59,
-   "loss": 42300
+   "share": 58,
+   "loss": 42000
   },
   "bakery": {
-   "share": 59,
-   "loss": 27400
+   "share": 62,
+   "loss": 28400
   },
   "foodtruck": {
-   "share": 37,
-   "loss": 14100
+   "share": 40,
+   "loss": 15100
   },
   "importer": {
-   "share": 44,
-   "loss": 48800
+   "share": 45,
+   "loss": 49100
   },
   "metal": {
-   "share": 62,
-   "loss": 130900
+   "share": 63,
+   "loss": 132000
   },
   "print": {
-   "share": 69,
-   "loss": 65500
+   "share": 70,
+   "loss": 66100
   }
  },
  "pool": "all",
  "recent": [
   "Stagflation",
   "Stagflation",
-  "Stagflation"
+  "Overheating"
  ],
  "de": {
   "regimes": {
@@ -64,8 +64,8 @@
    "metal": "Metallbau",
    "print": "Druckerei"
   },
-  "month": "Oktober 2026",
-  "since": "Mai 2026",
+  "month": "November 2026",
+  "since": "November 2026",
   "wageMonth": "Januar 2027"
  },
  "en": {
@@ -89,8 +89,8 @@
    "metal": "Metal workshop",
    "print": "Print shop"
   },
-  "month": "October 2026",
-  "since": "May 2026",
+  "month": "November 2026",
+  "since": "November 2026",
   "wageMonth": "January 2027"
  }
 }
